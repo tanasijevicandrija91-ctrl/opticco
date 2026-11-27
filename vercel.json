@@ -1,0 +1,40 @@
+{
+  "redirects": [
+    {
+      "source": "/photo11.jpg",
+      "destination": "/images/hero.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/Onshape_Startup.png",
+      "destination": "/images/onshape-startup.png",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/.well-known/ard.json",
+      "destination": "/ard.json"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ]
+}

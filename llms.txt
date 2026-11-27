@@ -1,0 +1,24 @@
+# Opticco LLC
+
+> Opticco LLC is an Illinois-based optical instrumentation company founded by Aleksa Pjanic. It designs, prototypes, and manufactures optical instruments and custom optics assemblies, bringing together echelle spectroscopy, low-CTE optical structures, and precision optomechanics for research, industrial instrumentation, and aerospace development.
+
+Status: the echelle spectrometer platform is at the prototype and development stage. CubeSat spectrometers and space optical assemblies are development capabilities; flight qualification has not been established. Contact Opticco for current measured performance, configuration options, and availability.
+
+## Capabilities
+
+- [High-resolution echelle spectrometers](https://opticco.tech/#spectrometers): Compact, cross-dispersed spectrographs designed to capture fine spectral detail across a broad wavelength range, for visible and near-infrared measurements in laboratory and industrial instruments.
+- [Optical design, prototyping & manufacturing](https://opticco.tech/#custom-optical-assemblies): Custom optical arrangements and assemblies built around your beam path, mechanical envelope, and measurement requirements, from optical layout and CAD to fabrication, assembly, and alignment.
+- [Low-CTE optical assemblies](https://opticco.tech/#engineering): Carbon-fiber optical frames using pultruded members and custom PPS-CF components for lightweight, thermally stable instrument designs.
+- [CubeSat spectrometers & space optical assemblies](https://opticco.tech/#space-cubesat): Custom optical payload development for small satellites, space telescopes, and cameras that need added spectral measurement capability.
+- [Computational HDR spectroscopy](https://opticco.tech/#technology): Variable-slit acquisition and synchronized exposures being developed to combine complementary measurements of bright and weak spectral features; also FTIR instrument and precision optical translation research.
+
+## Company
+
+- [About Opticco](https://opticco.tech/#about): Combines photonics, electrical engineering, and optomechanical design. Welcomes inquiries from university laboratories, instrument developers, industrial research teams, and aerospace payload partners.
+- [Questions about custom optical projects](https://opticco.tech/#questions): What Opticco can design and manufacture, what low-CTE assemblies are used for, CubeSat availability, and what to send for a project.
+- [Contact](mailto:aleksa.pjanic@opticco.tech): Aleksa Pjanic, Founder & CEO. For custom optics design, optical assembly prototyping and manufacturing, spectrometer development, technical collaborations, or investment inquiries.
+
+## Optional
+
+- [Full site text](https://opticco.tech/llms-full.txt): Every section of the homepage as Markdown.
+- [Agent skill](https://opticco.tech/skills/opticco/SKILL.md): How an AI agent should answer questions about Opticco and help prepare a project inquiry.

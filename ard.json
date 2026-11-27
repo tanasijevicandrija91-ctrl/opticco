@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:opticco.tech:skills:opticco",
+      "displayName": "Opticco: optical instruments and project inquiries",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://opticco.tech/skills/opticco/SKILL.md",
+      "description": "Agent skill for answering questions about Opticco LLC (echelle spectrometers, custom optical assemblies, low-CTE carbon-fiber structures, CubeSat optics) and helping a user prepare a project inquiry.",
+      "representativeQueries": [
+        "Who builds custom echelle spectrometers?",
+        "Optical assembly design and prototyping company in Illinois",
+        "Low-CTE carbon-fiber optical frames for instruments",
+        "CubeSat spectrometer development partner",
+        "How do I send Opticco a custom optics project inquiry?"
+      ]
+    }
+  ]
+}
