@@ -449,7 +449,7 @@ img{display:block;max-width:100%}
 .sv-tag{display:inline-flex;align-items:center;gap:12px;margin:0;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .sv-tag .sp{width:22px;height:3px;border-radius:2px;background:var(--spectrum);box-shadow:0 0 10px rgba(123,147,255,.6)}
 .sv-left h2{margin:0;font-size:clamp(40px,4.6vw,76px);font-weight:600;line-height:.98;letter-spacing:-.045em}
-.sv-left>p{margin:0;max-width:420px;font-size:18px;line-height:1.6;color:var(--muted)}
+.sv-left>p:not(.sv-tag){margin:0;max-width:420px;font-size:18px;line-height:1.6;color:var(--muted)}
 .sv-progress{display:flex;align-items:center;gap:14px;width:240px;font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .sv-progress b{min-width:2ch;color:#fff;font-weight:500}
 .sv-progress i{position:relative;flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
@@ -648,11 +648,11 @@ img{display:block;max-width:100%}
 .fq-item.is-open .fq-panel>div{visibility:visible;transition-delay:0s}
 .fq-panel p{margin:0;padding:0 74px 28px 80px;font-size:16px;line-height:1.7;color:#C9CDE6}
 
-/* ===== CTA (blue, 3D): the Opticco mark in glass, turning in a grid tunnel =====
+/* ===== CTA (blue, 3D): the Opticco mark in glass, turning inside a wireframe cube =====
    The microscope from the logo as a frosted glass solid, spinning slowly. A sun high on the left
    lights it: a rainbow glint sweeps the face as it turns into the light and the edges disperse into
-   the spectrum. Glass spheres orbit it. A grid tunnel drifts toward the viewer. Not interactive. */
-.cta{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(55% 60% at 50% 50%,rgba(59,91,255,.28),rgba(59,91,255,.07) 55%,rgba(59,91,255,0) 100%),var(--bg);color:#fff;min-height:clamp(640px,62vw,900px);display:flex;align-items:center;justify-content:center;padding:clamp(120px,12vw,170px) var(--pad) clamp(100px,10vw,140px);text-align:center}
+   the spectrum. Glass spheres orbit it, inside a faint wireframe cube that turns slowly. Not interactive. */
+.cta{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(55% 60% at 50% 50%,rgba(59,91,255,.24),rgba(59,91,255,.06) 55%,rgba(59,91,255,0) 100%),var(--bg);color:#fff;min-height:clamp(600px,56vw,860px);display:flex;align-items:center;justify-content:center;padding:clamp(120px,12vw,170px) var(--pad) clamp(64px,7vw,100px);text-align:center}
 .cta::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--spectrum);opacity:.7}
 .cta-3d{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
 .cta-3d.on{opacity:1}
@@ -665,18 +665,35 @@ img{display:block;max-width:100%}
 .cta h2 em{font-style:normal;color:var(--peri)}
 .cta-copy{margin:26px 0 0;max-width:600px;font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:#C9CDE6;text-shadow:0 2px 20px rgba(5,6,26,.9)}
 .cta .btn-neon{margin-top:clamp(32px,3.6vw,48px);text-transform:none;letter-spacing:.01em;font-size:16px}
-.cta-who{margin:24px 0 0;font-size:14px;line-height:1.7;color:var(--muted);text-shadow:0 2px 16px rgba(5,6,26,.9)}
 
 /* ===== Footer: one row, same layout as the nav ===== */
-.ft{background:var(--bg);color:var(--muted);border-top:1px solid var(--line-d);padding:0 var(--pad)}
-.ft-row{max-width:1320px;margin:0 auto;min-height:96px;padding:20px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px 32px}
-.ft-logo{justify-self:start;display:inline-flex;align-items:center;min-height:44px;color:#fff}
-.ft-logo .logo-mark{height:30px}
-.ft-links{display:flex;align-items:center;gap:4px}
-.ft-links a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;color:#C9CDE6;transition:color .25s ease,background .25s ease}
-.ft-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
-.ft-end{justify-self:end;display:flex;align-items:center;gap:20px;font-size:13px;white-space:nowrap}
-.ft-end img{display:block;width:96px;height:auto;border-radius:6px}
+/* the footer continues the CTA's background, so the two read as one closing block */
+.ft{position:relative;overflow:hidden;background:var(--bg);color:var(--muted);padding:0 var(--pad)}
+.ft-in{max-width:1320px;margin:0 auto}
+.ft-panel{position:relative;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1.15fr);gap:40px 56px;padding:clamp(28px,3.4vw,48px);border-radius:28px;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.012)),rgba(10,13,42,.72);border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 40px 80px -40px rgba(0,0,0,.7)}
+.ft-panel::before{content:"";position:absolute;left:32px;right:32px;top:-1px;height:1px;background:var(--spectrum);opacity:.75}
+.ft-logo{display:inline-flex;align-items:center;min-height:44px;color:#fff}
+.ft-logo .logo-mark{height:34px}
+.ft-brand p{margin:14px 0 0;max-width:24ch;font-size:clamp(18px,1.5vw,22px);font-weight:500;line-height:1.35;letter-spacing:-.01em;color:#E4E7F7}
+.ft-brand img{display:block;width:104px;height:auto;margin-top:26px;border-radius:6px}
+.ft-h{margin:8px 0 12px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--peri)}
+.ft-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.ft-links a{display:inline-flex;align-items:center;gap:8px;min-height:42px;font-size:15px;font-weight:500;color:#C9CDE6;transition:color .25s ease}
+.ft-links a::after{content:"";width:10px;height:1.5px;background:var(--peri);opacity:0;transform:translateX(-6px);transition:opacity .25s ease,transform .35s var(--ease)}
+.ft-links a:hover{color:#fff}
+.ft-links a:hover::after{opacity:1;transform:none}
+.ft-mail{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(16px,1.3vw,18px);font-weight:600;color:#fff;text-decoration:underline;text-decoration-color:rgba(154,168,255,.45);text-underline-offset:6px;overflow-wrap:anywhere;transition:text-decoration-color .3s ease}
+.ft-mail:hover{text-decoration-color:var(--peri)}
+.ft-who{margin:10px 0 0;font-size:14px;line-height:1.7;color:var(--muted)}
+.ft-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding:18px 6px 0;font-size:13px}
+.ft-top{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C9CDE6;transition:color .25s ease}
+.ft-top svg{transition:transform .4s var(--ease)}
+.ft-top:hover{color:#fff}
+.ft-top:hover svg{transform:translateY(-3px)}
+/* the logo, very large and barely there, cut by the bottom of the page */
+.ft-mark{width:min(1100px,100%);aspect-ratio:3 / 1;margin:clamp(36px,5vw,72px) auto 0;overflow:hidden;pointer-events:none;color:rgba(154,168,255,.13);-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 100%);mask-image:linear-gradient(180deg,#000 35%,transparent 100%)}
+.ft-mark .logo-mark{display:block;width:100%;height:auto}
 
 /* ===== Responsive ===== */
 @media (max-width:1024px){
@@ -723,7 +740,7 @@ img{display:block;max-width:100%}
   .lc-note{font-size:12px}
 }
 /* not enough height to pin: everything is shown at once, nothing moves */
-@media (max-height:599px),(max-width:900px) and (max-height:739px){
+@media (max-height:599px),(max-width:900px){
   .lc-pin{height:auto}
   .lc-stage{position:relative;height:auto;overflow:visible}
   .lc-copy{height:auto;padding:clamp(96px,14vw,140px) var(--pad)}
@@ -745,9 +762,12 @@ img{display:block;max-width:100%}
   .tl-card,.tl-item.right .tl-card{transform:translateX(40px)}
   .tl-item.is-in .tl-card,.tl-item.right.is-in .tl-card{transform:none}
   .tl-head{text-align:left;align-items:flex-start}
-  .tl-end{justify-content:flex-start;padding:48px 0 0 48px}
+  .tl{padding-top:96px;padding-bottom:64px}
+  .tl-end{justify-content:flex-start;padding:28px 0 0 48px}
   .tl-end .tl-dot{top:72px;left:9px;margin-left:0}
-  .tl-note{padding:20px 22px}
+  .tl-note{gap:10px;padding:13px 16px;border-radius:16px}
+  .tl-note p{font-size:14px;line-height:1.55}
+  .tl-status{width:8px;height:8px;margin-top:6px}
 }
 @media (max-width:640px){
   .bar{top:12px;width:calc(100% - 24px);height:60px;padding:0 6px 0 18px}
@@ -772,16 +792,15 @@ img{display:block;max-width:100%}
   .quick a:last-child{border-bottom:1px solid var(--line-d)}
 }
 @media (max-width:900px){
-  .ft-row{grid-template-columns:1fr;justify-items:center;text-align:center;padding:36px 0 28px}
-  .ft-logo,.ft-end{justify-self:center}
-  .ft-links{flex-wrap:wrap;justify-content:center}
-  .ft-end{flex-direction:column;gap:14px;white-space:normal}
+  .ft-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 28px}
+  .ft-brand{grid-column:1 / -1}
 }
 @media (max-width:640px){
   .orbit-gap{height:78vh}
-  .ft-links{gap:0}
-  .ft-links a{padding:0 9px;font-size:13px}
-  .cta{min-height:0;padding:140px 20px 120px}
+  .ft-panel{grid-template-columns:minmax(0,1fr);gap:26px;padding:26px 22px;border-radius:22px}
+  .ft-panel::before{left:22px;right:22px}
+  .ft-bottom{flex-direction:column-reverse;align-items:flex-start;padding-top:12px}
+  .cta{min-height:0;padding:130px 20px 64px}
   .cta .btn-neon{width:100%;font-size:14px;padding:0 18px}
 }
 @media (max-width:900px){
@@ -1173,7 +1192,7 @@ img{display:block;max-width:100%}
     </div>
   </section>
 
-  <!-- ============ CTA (the Opticco mark turning in a grid tunnel) ============ -->
+  <!-- ============ CTA + FOOTER (one block: the glass mark in a cube, then the footer) ============ -->
   <section class="cta" id="contact" data-theme="dark" aria-labelledby="contact-title">
     <canvas class="cta-3d" aria-hidden="true"></canvas>
     <div class="cta-in">
@@ -1181,27 +1200,42 @@ img{display:block;max-width:100%}
       <h2 id="contact-title">Let's build your next <em>optical instrument.</em></h2>
       <p class="cta-copy">Contact Opticco for custom optics design, optical assembly prototyping and manufacturing, spectrometer development, technical collaborations, or investment inquiries.</p>
       <a href="mailto:aleksa.pjanic@opticco.tech" class="btn-neon"><span class="glass" aria-hidden="true"></span>aleksa.pjanic@opticco.tech <svg aria-hidden="true" width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
-      <p class="cta-who">Aleksa Pjanic · Founder &amp; CEO<br>Opticco LLC · Illinois, United States</p>
     </div>
   </section>
 </main>
 
-<!-- ============ FOOTER ============ -->
+<!-- ============ FOOTER (continues the CTA) ============ -->
 <footer class="ft" data-theme="dark">
-  <div class="ft-row">
-    <a href="#top" class="ft-logo" aria-label="Opticco LLC home"><svg class="logo-mark" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 124"><path d="M45.9 181.73c-.25-.07-.34-.31-.32-.84.02-.33.04-.42.14-.52l.12-.12 2.2-.03 2.2-.02.09-.13.11-.23c.01-.08-.04-.12-.26-.2a4.7 4.7 0 0 1-2.3-1.88l-.2-.33-1.49-.03c-.81-.01-1.52-.04-1.56-.06q-.2-.1-.2-.65c0-.29.01-.35.12-.46l.13-.13h6.23l.15.15c.14.14.15.18.15.52s0 .37-.16.5-.17.13-1.02.13c-.8 0-.85.01-.85.1 0 .13.47.55.8.72a3.3 3.3 0 0 0 3.76-.6c.2-.2.48-.52.6-.7a4.6 4.6 0 0 0 .6-3.32 4 4 0 0 0-.48-1.26l-.1-.13-.38.36q-.38.34-.72.51c-.29.14-.4.16-.74.16-.5 0-.88-.14-1.32-.49a2 2 0 0 0-.37-.26c-.03 0-.23.28-.44.62s-.4.66-.45.71c-.07.1-.12.07-1.2-.62a10 10 0 0 1-1.13-.78c0-.03.55-.97 1.23-2.1l2.02-3.35c.44-.72.82-1.33.86-1.34s.37.17 1.67 1c.18.1.34.24.36.29s-.17.42-.5.98c-.3.5-.52.91-.49.94l.4.18a4 4 0 0 1 .74.38c.45.3 1.16 1 1.56 1.56.36.51.72 1.2.9 1.73.16.52.29 1.23.29 1.7 0 .77-.27 1.88-.61 2.56a6 6 0 0 1-1.82 2.1c-.17.11-.53.31-.79.45-.44.22-.47.24-.45.39.01.08.05.2.1.24.07.08.2.1 1.2.1 1.19 0 1.41.03 1.53.25.03.06.05.3.05.55 0 .4-.01.46-.12.59l-.13.14-4.77.01c-2.94 0-4.84 0-4.94-.04m7.02-9.66c.2-.07.42-.3.54-.53.06-.1.1-.29.1-.4 0-.24-.1-.54-.25-.7a1.6 1.6 0 0 0-.74-.35 1.2 1.2 0 0 0-.97.58c-.04.08-.07.29-.07.45 0 .25.03.35.15.55q.15.23.38.35c.25.12.62.14.86.05m-4.66 3.15a14 14 0 0 1-1.4-.95c-.03-.03.08-.26.22-.51q.27-.47.36-.45c.12 0 1.84 1.1 1.88 1.2s-.18.51-.39.8q-.12.14-.2.16c-.03 0-.24-.11-.47-.25m4.98-9.62-.82-.53.07-.18c.09-.2.52-.88.6-.93a14 14 0 0 1 1.6.95q.06.07.08.14c0 .1-.59 1.07-.65 1.07a9 9 0 0 1-.88-.52"  transform="translate(-293.71 -1099.2)scale(6.71215)"/><path d="M57.14 177.3v-3.96l.67.01.68.01.02.19q.02.17.06.2.05 0 .17-.1c.14-.13.48-.3.73-.4l.49-.1a2 2 0 0 1 1.2.15q.43.14.86.47a3 3 0 0 1 .88 3.48c-.16.42-.58.97-.97 1.27a3 3 0 0 1-1.76.6q-.73 0-1.38-.39-.23-.14-.25-.09c-.01.03-.03.61-.03 1.3s-.01 1.28-.02 1.3a4 4 0 0 1-.69.03h-.66zm3.47.5c.27-.09.39-.16.61-.38q.35-.33.47-.85a3 3 0 0 0-.03-.94 1.8 1.8 0 0 0-.88-1.08c-.2-.1-.24-.11-.68-.11-.4 0-.49.01-.64.08-.19.09-.4.24-.52.36-.14.15-.36.52-.41.7-.08.25-.08.88 0 1.12a1.6 1.6 0 0 0 1.26 1.16c.22.04.61.01.82-.06m5.08 1.27a2 2 0 0 1-.69-.27 1.5 1.5 0 0 1-.6-.78l-.1-.25-.02-1.61-.02-1.61-.55-.01q-.57 0-.58-.06a3 3 0 0 1-.03-.57c0-.4 0-.53.05-.56q.05-.04.56-.04c.39 0 .51 0 .54-.04.02-.03.03-.36.03-.73 0-.63 0-.67.07-.71.1-.05 1.08-.05 1.2 0l.1.03v.69c0 .57.01.69.06.74s.16.06.65.06h.59l-.01.58-.01.58-.61.01q-.63.01-.64.06a19 19 0 0 0-.03 1.31c0 1.25 0 1.27.09 1.46.15.34.29.41.82.42h.37v1.26l-.24.04c-.3.06-.73.05-1 0m6.55.01-.35-.1q-.53-.16-.9-.48l-.28-.23c-.1-.09-.44-.59-.56-.83a3.2 3.2 0 0 1 .27-3.13c.18-.25.5-.56.73-.7a2.9 2.9 0 0 1 2.68-.27c.56.2 1.07.66 1.35 1.25.1.19.17.37.17.41q0 .08-.05.11l-.25.06-.5.06c-.5.07-.47.07-.55-.09a1.5 1.5 0 0 0-.6-.6c-.2-.1-.24-.1-.64-.1-.38 0-.45.01-.61.09a2 2 0 0 0-.74.75c-.13.29-.2.82-.13 1.18.02.15.1.39.16.54.2.4.46.65.94.83.16.06.67.06.83 0q.61-.23.86-.74c.09-.18.1-.2.23-.19.08 0 .27.02.44.05s.36.06.44.06q.15 0 .22.05c.07.05.07.06 0 .25q-.2.6-.61 1.03c-.2.2-.36.33-.63.47a3 3 0 0 1-.76.27 5 5 0 0 1-1.16 0m5.8 0a4 4 0 0 1-.61-.21q-.44-.19-.81-.55a3 3 0 0 1-.87-1.66 4 4 0 0 1 0-1.05l.1-.36c.06-.25.25-.65.41-.9a3 3 0 0 1 1.44-1.08c.25-.07.7-.14.89-.14.1 0 .31.02.48.05.45.08.74.2 1.09.43.37.25.7.6.86.96.15.29.12.28.14.35s.04.16-.03.18l-.29.06-.5.07c-.45.08-.43.08-.55-.12a1.4 1.4 0 0 0-.56-.56 2 2 0 0 0-.87-.13q-.6.08-.97.63a2 2 0 0 0-.2.36l-.08.42c-.04.23-.04.34 0 .6.02.16.07.36.1.43.05.17.28.51.42.63q.4.37 1 .38c.16 0 .36-.02.44-.05s.23-.1.32-.16c.18-.1.4-.37.52-.62.06-.13.08-.14.22-.14l.45.05.42.06q.12 0 .2.04.12.06.02.33a2.7 2.7 0 0 1-1.34 1.47c-.2.1-.3.13-.67.23a5 5 0 0 1-1.16 0m5.93 0-.31-.09a2.8 2.8 0 0 1-1.72-1.4 3.3 3.3 0 0 1-.34-1.8 3 3 0 0 1 .54-1.46c.24-.34.58-.65.95-.85.2-.1.66-.26.98-.31.28-.06.66-.06.9 0 .66.15.82.22 1.22.5.55.38.9.85 1.14 1.55.13.37.17 1.1.09 1.51a2.93 2.93 0 0 1-3.44 2.35m1.14-1.3q.56-.2.85-.79.17-.34.17-.87 0-.31-.08-.55-.21-.6-.68-.92c-.28-.19-.4-.23-.87-.25-.42-.01-.45.05-.66.15a2 2 0 0 0-.7.65 2 2 0 0 0-.14 1.5c.12.28.3.61.44.74.18.18.57.39.8.43s.63 0 .87-.09m-17.18 1.12c-.16-.02-.19-.03-.21-.11-.03-.11-.04-5.14 0-5.32l.01-.13.67.01.67.01.01 2.74c.01 2.55 0 2.75-.05 2.79q-.06.04-.49.04c-.24 0-.51-.02-.61-.03m.1-6.31a.8.8 0 0 1-.44-.81c.01-.09.06-.23.1-.31a1 1 0 0 1 .74-.46c.06 0 .2.02.3.05q.19.03.35.2a1 1 0 0 1 .22.37c.05.2.06.22 0 .41a1 1 0 0 1-.5.57c-.23.1-.53.1-.76-.02"  transform="translate(-293.71 -1099.2)scale(6.71215)"/></svg></a>
-    <nav class="ft-links" aria-label="Footer navigation">
-      <a href="#spectrometers">Spectrometers</a>
-      <a href="#custom-optical-assemblies">Assemblies</a>
-      <a href="#space-cubesat">Space</a>
-      <a href="#technology">Technology</a>
-      <a href="#about">About</a>
-    </nav>
-    <div class="ft-end">
-      <img src="images/onshape-startup.png" alt="Onshape Startup Program" width="240" height="147" loading="lazy" decoding="async">
+  <div class="ft-in">
+    <div class="ft-panel">
+      <div class="ft-brand">
+        <a href="#top" class="ft-logo" aria-label="Opticco LLC home"><svg class="logo-mark" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 124"><path d="M45.9 181.73c-.25-.07-.34-.31-.32-.84.02-.33.04-.42.14-.52l.12-.12 2.2-.03 2.2-.02.09-.13.11-.23c.01-.08-.04-.12-.26-.2a4.7 4.7 0 0 1-2.3-1.88l-.2-.33-1.49-.03c-.81-.01-1.52-.04-1.56-.06q-.2-.1-.2-.65c0-.29.01-.35.12-.46l.13-.13h6.23l.15.15c.14.14.15.18.15.52s0 .37-.16.5-.17.13-1.02.13c-.8 0-.85.01-.85.1 0 .13.47.55.8.72a3.3 3.3 0 0 0 3.76-.6c.2-.2.48-.52.6-.7a4.6 4.6 0 0 0 .6-3.32 4 4 0 0 0-.48-1.26l-.1-.13-.38.36q-.38.34-.72.51c-.29.14-.4.16-.74.16-.5 0-.88-.14-1.32-.49a2 2 0 0 0-.37-.26c-.03 0-.23.28-.44.62s-.4.66-.45.71c-.07.1-.12.07-1.2-.62a10 10 0 0 1-1.13-.78c0-.03.55-.97 1.23-2.1l2.02-3.35c.44-.72.82-1.33.86-1.34s.37.17 1.67 1c.18.1.34.24.36.29s-.17.42-.5.98c-.3.5-.52.91-.49.94l.4.18a4 4 0 0 1 .74.38c.45.3 1.16 1 1.56 1.56.36.51.72 1.2.9 1.73.16.52.29 1.23.29 1.7 0 .77-.27 1.88-.61 2.56a6 6 0 0 1-1.82 2.1c-.17.11-.53.31-.79.45-.44.22-.47.24-.45.39.01.08.05.2.1.24.07.08.2.1 1.2.1 1.19 0 1.41.03 1.53.25.03.06.05.3.05.55 0 .4-.01.46-.12.59l-.13.14-4.77.01c-2.94 0-4.84 0-4.94-.04m7.02-9.66c.2-.07.42-.3.54-.53.06-.1.1-.29.1-.4 0-.24-.1-.54-.25-.7a1.6 1.6 0 0 0-.74-.35 1.2 1.2 0 0 0-.97.58c-.04.08-.07.29-.07.45 0 .25.03.35.15.55q.15.23.38.35c.25.12.62.14.86.05m-4.66 3.15a14 14 0 0 1-1.4-.95c-.03-.03.08-.26.22-.51q.27-.47.36-.45c.12 0 1.84 1.1 1.88 1.2s-.18.51-.39.8q-.12.14-.2.16c-.03 0-.24-.11-.47-.25m4.98-9.62-.82-.53.07-.18c.09-.2.52-.88.6-.93a14 14 0 0 1 1.6.95q.06.07.08.14c0 .1-.59 1.07-.65 1.07a9 9 0 0 1-.88-.52"  transform="translate(-293.71 -1099.2)scale(6.71215)"/><path d="M57.14 177.3v-3.96l.67.01.68.01.02.19q.02.17.06.2.05 0 .17-.1c.14-.13.48-.3.73-.4l.49-.1a2 2 0 0 1 1.2.15q.43.14.86.47a3 3 0 0 1 .88 3.48c-.16.42-.58.97-.97 1.27a3 3 0 0 1-1.76.6q-.73 0-1.38-.39-.23-.14-.25-.09c-.01.03-.03.61-.03 1.3s-.01 1.28-.02 1.3a4 4 0 0 1-.69.03h-.66zm3.47.5c.27-.09.39-.16.61-.38q.35-.33.47-.85a3 3 0 0 0-.03-.94 1.8 1.8 0 0 0-.88-1.08c-.2-.1-.24-.11-.68-.11-.4 0-.49.01-.64.08-.19.09-.4.24-.52.36-.14.15-.36.52-.41.7-.08.25-.08.88 0 1.12a1.6 1.6 0 0 0 1.26 1.16c.22.04.61.01.82-.06m5.08 1.27a2 2 0 0 1-.69-.27 1.5 1.5 0 0 1-.6-.78l-.1-.25-.02-1.61-.02-1.61-.55-.01q-.57 0-.58-.06a3 3 0 0 1-.03-.57c0-.4 0-.53.05-.56q.05-.04.56-.04c.39 0 .51 0 .54-.04.02-.03.03-.36.03-.73 0-.63 0-.67.07-.71.1-.05 1.08-.05 1.2 0l.1.03v.69c0 .57.01.69.06.74s.16.06.65.06h.59l-.01.58-.01.58-.61.01q-.63.01-.64.06a19 19 0 0 0-.03 1.31c0 1.25 0 1.27.09 1.46.15.34.29.41.82.42h.37v1.26l-.24.04c-.3.06-.73.05-1 0m6.55.01-.35-.1q-.53-.16-.9-.48l-.28-.23c-.1-.09-.44-.59-.56-.83a3.2 3.2 0 0 1 .27-3.13c.18-.25.5-.56.73-.7a2.9 2.9 0 0 1 2.68-.27c.56.2 1.07.66 1.35 1.25.1.19.17.37.17.41q0 .08-.05.11l-.25.06-.5.06c-.5.07-.47.07-.55-.09a1.5 1.5 0 0 0-.6-.6c-.2-.1-.24-.1-.64-.1-.38 0-.45.01-.61.09a2 2 0 0 0-.74.75c-.13.29-.2.82-.13 1.18.02.15.1.39.16.54.2.4.46.65.94.83.16.06.67.06.83 0q.61-.23.86-.74c.09-.18.1-.2.23-.19.08 0 .27.02.44.05s.36.06.44.06q.15 0 .22.05c.07.05.07.06 0 .25q-.2.6-.61 1.03c-.2.2-.36.33-.63.47a3 3 0 0 1-.76.27 5 5 0 0 1-1.16 0m5.8 0a4 4 0 0 1-.61-.21q-.44-.19-.81-.55a3 3 0 0 1-.87-1.66 4 4 0 0 1 0-1.05l.1-.36c.06-.25.25-.65.41-.9a3 3 0 0 1 1.44-1.08c.25-.07.7-.14.89-.14.1 0 .31.02.48.05.45.08.74.2 1.09.43.37.25.7.6.86.96.15.29.12.28.14.35s.04.16-.03.18l-.29.06-.5.07c-.45.08-.43.08-.55-.12a1.4 1.4 0 0 0-.56-.56 2 2 0 0 0-.87-.13q-.6.08-.97.63a2 2 0 0 0-.2.36l-.08.42c-.04.23-.04.34 0 .6.02.16.07.36.1.43.05.17.28.51.42.63q.4.37 1 .38c.16 0 .36-.02.44-.05s.23-.1.32-.16c.18-.1.4-.37.52-.62.06-.13.08-.14.22-.14l.45.05.42.06q.12 0 .2.04.12.06.02.33a2.7 2.7 0 0 1-1.34 1.47c-.2.1-.3.13-.67.23a5 5 0 0 1-1.16 0m5.93 0-.31-.09a2.8 2.8 0 0 1-1.72-1.4 3.3 3.3 0 0 1-.34-1.8 3 3 0 0 1 .54-1.46c.24-.34.58-.65.95-.85.2-.1.66-.26.98-.31.28-.06.66-.06.9 0 .66.15.82.22 1.22.5.55.38.9.85 1.14 1.55.13.37.17 1.1.09 1.51a2.93 2.93 0 0 1-3.44 2.35m1.14-1.3q.56-.2.85-.79.17-.34.17-.87 0-.31-.08-.55-.21-.6-.68-.92c-.28-.19-.4-.23-.87-.25-.42-.01-.45.05-.66.15a2 2 0 0 0-.7.65 2 2 0 0 0-.14 1.5c.12.28.3.61.44.74.18.18.57.39.8.43s.63 0 .87-.09m-17.18 1.12c-.16-.02-.19-.03-.21-.11-.03-.11-.04-5.14 0-5.32l.01-.13.67.01.67.01.01 2.74c.01 2.55 0 2.75-.05 2.79q-.06.04-.49.04c-.24 0-.51-.02-.61-.03m.1-6.31a.8.8 0 0 1-.44-.81c.01-.09.06-.23.1-.31a1 1 0 0 1 .74-.46c.06 0 .2.02.3.05q.19.03.35.2a1 1 0 0 1 .22.37c.05.2.06.22 0 .41a1 1 0 0 1-.5.57c-.23.1-.53.1-.76-.02"  transform="translate(-293.71 -1099.2)scale(6.71215)"/></svg></a>
+        <p>High-resolution spectrometers &amp; custom optical assemblies.</p>
+        <img src="images/onshape-startup.png" alt="Onshape Startup Program" width="240" height="147" loading="lazy" decoding="async">
+      </div>
+      <nav class="ft-col" aria-label="Footer navigation">
+        <p class="ft-h">Explore</p>
+        <ul class="ft-links">
+          <li><a href="#spectrometers">Spectrometers</a></li>
+          <li><a href="#custom-optical-assemblies">Assemblies</a></li>
+          <li><a href="#space-cubesat">Space</a></li>
+          <li><a href="#technology">Technology</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#questions">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="ft-col">
+        <p class="ft-h">Contact</p>
+        <a class="ft-mail" href="mailto:aleksa.pjanic@opticco.tech">aleksa.pjanic@opticco.tech</a>
+        <p class="ft-who">Aleksa Pjanic · Founder &amp; CEO<br>Opticco LLC · Illinois, United States</p>
+      </div>
+    </div>
+    <div class="ft-bottom">
       <span>&copy; 2026 Opticco LLC. All rights reserved.</span>
+      <a href="#top" class="ft-top">Back to top <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12V2M3 6l4-4 4 4"/></svg></a>
     </div>
   </div>
+  <div class="ft-mark" aria-hidden="true"><svg class="logo-mark" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 124"><path d="M45.9 181.73c-.25-.07-.34-.31-.32-.84.02-.33.04-.42.14-.52l.12-.12 2.2-.03 2.2-.02.09-.13.11-.23c.01-.08-.04-.12-.26-.2a4.7 4.7 0 0 1-2.3-1.88l-.2-.33-1.49-.03c-.81-.01-1.52-.04-1.56-.06q-.2-.1-.2-.65c0-.29.01-.35.12-.46l.13-.13h6.23l.15.15c.14.14.15.18.15.52s0 .37-.16.5-.17.13-1.02.13c-.8 0-.85.01-.85.1 0 .13.47.55.8.72a3.3 3.3 0 0 0 3.76-.6c.2-.2.48-.52.6-.7a4.6 4.6 0 0 0 .6-3.32 4 4 0 0 0-.48-1.26l-.1-.13-.38.36q-.38.34-.72.51c-.29.14-.4.16-.74.16-.5 0-.88-.14-1.32-.49a2 2 0 0 0-.37-.26c-.03 0-.23.28-.44.62s-.4.66-.45.71c-.07.1-.12.07-1.2-.62a10 10 0 0 1-1.13-.78c0-.03.55-.97 1.23-2.1l2.02-3.35c.44-.72.82-1.33.86-1.34s.37.17 1.67 1c.18.1.34.24.36.29s-.17.42-.5.98c-.3.5-.52.91-.49.94l.4.18a4 4 0 0 1 .74.38c.45.3 1.16 1 1.56 1.56.36.51.72 1.2.9 1.73.16.52.29 1.23.29 1.7 0 .77-.27 1.88-.61 2.56a6 6 0 0 1-1.82 2.1c-.17.11-.53.31-.79.45-.44.22-.47.24-.45.39.01.08.05.2.1.24.07.08.2.1 1.2.1 1.19 0 1.41.03 1.53.25.03.06.05.3.05.55 0 .4-.01.46-.12.59l-.13.14-4.77.01c-2.94 0-4.84 0-4.94-.04m7.02-9.66c.2-.07.42-.3.54-.53.06-.1.1-.29.1-.4 0-.24-.1-.54-.25-.7a1.6 1.6 0 0 0-.74-.35 1.2 1.2 0 0 0-.97.58c-.04.08-.07.29-.07.45 0 .25.03.35.15.55q.15.23.38.35c.25.12.62.14.86.05m-4.66 3.15a14 14 0 0 1-1.4-.95c-.03-.03.08-.26.22-.51q.27-.47.36-.45c.12 0 1.84 1.1 1.88 1.2s-.18.51-.39.8q-.12.14-.2.16c-.03 0-.24-.11-.47-.25m4.98-9.62-.82-.53.07-.18c.09-.2.52-.88.6-.93a14 14 0 0 1 1.6.95q.06.07.08.14c0 .1-.59 1.07-.65 1.07a9 9 0 0 1-.88-.52"  transform="translate(-293.71 -1099.2)scale(6.71215)"/><path d="M57.14 177.3v-3.96l.67.01.68.01.02.19q.02.17.06.2.05 0 .17-.1c.14-.13.48-.3.73-.4l.49-.1a2 2 0 0 1 1.2.15q.43.14.86.47a3 3 0 0 1 .88 3.48c-.16.42-.58.97-.97 1.27a3 3 0 0 1-1.76.6q-.73 0-1.38-.39-.23-.14-.25-.09c-.01.03-.03.61-.03 1.3s-.01 1.28-.02 1.3a4 4 0 0 1-.69.03h-.66zm3.47.5c.27-.09.39-.16.61-.38q.35-.33.47-.85a3 3 0 0 0-.03-.94 1.8 1.8 0 0 0-.88-1.08c-.2-.1-.24-.11-.68-.11-.4 0-.49.01-.64.08-.19.09-.4.24-.52.36-.14.15-.36.52-.41.7-.08.25-.08.88 0 1.12a1.6 1.6 0 0 0 1.26 1.16c.22.04.61.01.82-.06m5.08 1.27a2 2 0 0 1-.69-.27 1.5 1.5 0 0 1-.6-.78l-.1-.25-.02-1.61-.02-1.61-.55-.01q-.57 0-.58-.06a3 3 0 0 1-.03-.57c0-.4 0-.53.05-.56q.05-.04.56-.04c.39 0 .51 0 .54-.04.02-.03.03-.36.03-.73 0-.63 0-.67.07-.71.1-.05 1.08-.05 1.2 0l.1.03v.69c0 .57.01.69.06.74s.16.06.65.06h.59l-.01.58-.01.58-.61.01q-.63.01-.64.06a19 19 0 0 0-.03 1.31c0 1.25 0 1.27.09 1.46.15.34.29.41.82.42h.37v1.26l-.24.04c-.3.06-.73.05-1 0m6.55.01-.35-.1q-.53-.16-.9-.48l-.28-.23c-.1-.09-.44-.59-.56-.83a3.2 3.2 0 0 1 .27-3.13c.18-.25.5-.56.73-.7a2.9 2.9 0 0 1 2.68-.27c.56.2 1.07.66 1.35 1.25.1.19.17.37.17.41q0 .08-.05.11l-.25.06-.5.06c-.5.07-.47.07-.55-.09a1.5 1.5 0 0 0-.6-.6c-.2-.1-.24-.1-.64-.1-.38 0-.45.01-.61.09a2 2 0 0 0-.74.75c-.13.29-.2.82-.13 1.18.02.15.1.39.16.54.2.4.46.65.94.83.16.06.67.06.83 0q.61-.23.86-.74c.09-.18.1-.2.23-.19.08 0 .27.02.44.05s.36.06.44.06q.15 0 .22.05c.07.05.07.06 0 .25q-.2.6-.61 1.03c-.2.2-.36.33-.63.47a3 3 0 0 1-.76.27 5 5 0 0 1-1.16 0m5.8 0a4 4 0 0 1-.61-.21q-.44-.19-.81-.55a3 3 0 0 1-.87-1.66 4 4 0 0 1 0-1.05l.1-.36c.06-.25.25-.65.41-.9a3 3 0 0 1 1.44-1.08c.25-.07.7-.14.89-.14.1 0 .31.02.48.05.45.08.74.2 1.09.43.37.25.7.6.86.96.15.29.12.28.14.35s.04.16-.03.18l-.29.06-.5.07c-.45.08-.43.08-.55-.12a1.4 1.4 0 0 0-.56-.56 2 2 0 0 0-.87-.13q-.6.08-.97.63a2 2 0 0 0-.2.36l-.08.42c-.04.23-.04.34 0 .6.02.16.07.36.1.43.05.17.28.51.42.63q.4.37 1 .38c.16 0 .36-.02.44-.05s.23-.1.32-.16c.18-.1.4-.37.52-.62.06-.13.08-.14.22-.14l.45.05.42.06q.12 0 .2.04.12.06.02.33a2.7 2.7 0 0 1-1.34 1.47c-.2.1-.3.13-.67.23a5 5 0 0 1-1.16 0m5.93 0-.31-.09a2.8 2.8 0 0 1-1.72-1.4 3.3 3.3 0 0 1-.34-1.8 3 3 0 0 1 .54-1.46c.24-.34.58-.65.95-.85.2-.1.66-.26.98-.31.28-.06.66-.06.9 0 .66.15.82.22 1.22.5.55.38.9.85 1.14 1.55.13.37.17 1.1.09 1.51a2.93 2.93 0 0 1-3.44 2.35m1.14-1.3q.56-.2.85-.79.17-.34.17-.87 0-.31-.08-.55-.21-.6-.68-.92c-.28-.19-.4-.23-.87-.25-.42-.01-.45.05-.66.15a2 2 0 0 0-.7.65 2 2 0 0 0-.14 1.5c.12.28.3.61.44.74.18.18.57.39.8.43s.63 0 .87-.09m-17.18 1.12c-.16-.02-.19-.03-.21-.11-.03-.11-.04-5.14 0-5.32l.01-.13.67.01.67.01.01 2.74c.01 2.55 0 2.75-.05 2.79q-.06.04-.49.04c-.24 0-.51-.02-.61-.03m.1-6.31a.8.8 0 0 1-.44-.81c.01-.09.06-.23.1-.31a1 1 0 0 1 .74-.46c.06 0 .2.02.3.05q.19.03.35.2a1 1 0 0 1 .22.37c.05.2.06.22 0 .41a1 1 0 0 1-.5.57c-.23.1-.53.1-.76-.02"  transform="translate(-293.71 -1099.2)scale(6.71215)"/></svg></div>
 </footer>
 
 <script>
@@ -1539,7 +1573,7 @@ img{display:block;max-width:100%}
     var L = { rodsClip: q('.lc-rods-clip'), rods: q('.lc-rods'), wipe: q('.lc-wipe'), full: q('.lc-full'),
               scan: q('.lc-scan'), scanBar: q('.lc-scan i'), railOut: q('.lc-rail i'), railIn: q('.lc-rail b') };
     var lcSteps = $$('.lc-steps li', lc), lcMnts = $$('.lc-mnt', lc), lcMarks = $$('.lc-mark', lc);
-    var lcStatic = window.matchMedia('(max-height: 599px), (max-width: 900px) and (max-height: 739px)');
+    var lcStatic = window.matchMedia('(max-height: 599px), (max-width: 900px)');
     var c01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
     var sm = function (v) { v = c01(v); return v * v * (3 - 2 * v); };
     var f4 = function (v) { return Math.round(v * 10000) / 10000; };
@@ -1569,13 +1603,29 @@ img{display:block;max-width:100%}
       for (var i = 1; i < 4; i++) if (p >= (i <= lcCur ? i - LC_DEAD : i + LC_DEAD)) idx = i;
       if (idx !== lcCur) { lcCur = idx; lcSteps.forEach(function (li, j) { li.classList.toggle('on', j === idx); }); }
     };
+    /* phones: nothing is tied to the scroll. The assembly plays once, on a timer, when the drawing comes into
+       view, so the layout never moves while you scroll (the pinned version did, on short screens) */
+    var lcPlayed = false, lcAnim = false;
+    var lcPlay = function () {
+      if (lcPlayed) return; lcPlayed = lcAnim = true;
+      var t0 = null;
+      var f = function (ts) { if (t0 === null) t0 = ts; var pp = Math.min(4, (ts - t0) / 1000 * 1.3); lcSet(pp); if (pp < 4) requestAnimationFrame(f); else lcAnim = false; };
+      requestAnimationFrame(f);
+    };
+    if ('IntersectionObserver' in window) {
+      var lio = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting && lcStatic.matches && !reduce) { lcPlay(); lio.disconnect(); }
+      }, { threshold: 0.35 });
+      lio.observe(lc.querySelector('.lc-obj'));
+    } else lcPlayed = true;
     var lcProgress = function (lag) {
-      if (lcStatic.matches || reduce) { lcSet(4); return; }
+      if (lcStatic.matches) { if (reduce || (lcPlayed && !lcAnim)) lcSet(4); else if (!lcPlayed) lcSet(0); return; }
+      if (reduce) { lcSet(4); return; }
       var d = -(lcPin.getBoundingClientRect().top + lag);
       lcSet(d / (window.innerHeight * 0.58));
     };
     smooth.add(lcProgress);
-    var lcRe = function () { lcLast = ''; smooth.refresh(); };
+    var lcRe = function () { lcLast = ''; if (lcStatic.matches && lcPlayed) lcSet(4); smooth.refresh(); };
     if (lcStatic.addEventListener) lcStatic.addEventListener('change', lcRe); else lcStatic.addListener(lcRe);
   }
 
@@ -1853,34 +1903,56 @@ img{display:block;max-width:100%}
       D = Math.min(window.devicePixelRatio || 1, 1.5);
       if (W * H * D * D > 3e6) D = Math.max(1, Math.sqrt(3e6 / (W * H)));
       cv.width = Math.round(W * D); cv.height = Math.round(H * D);
-      K = Math.min(H * 0.66, W * (W < 700 ? 0.95 : 0.5)) / BH;   // px per path unit
+      K = Math.min(H * 0.5, W * (W < 700 ? 0.8 : 0.4)) / BH;     // px per path unit; the mark fits inside the cube
       CX = W / 2; CY = H * 0.5;
     };
-    /* grid tunnel: square rings drifting toward you, rails running into the distance */
-    var tunnel = function () {
-      var vx = CX, vy = CY, i, z, s0, x0, y0, x1, y1;
-      var hw = W * 0.62, hh = H * 0.62, Z0 = 1, Z1 = 9, off = (t * 0.35) % 1;
+    /* a wireframe cube around the mark, turning slowly: thin edges, a faint grid on each face, softer
+       on the far side. Drawn in two passes so the near edges pass in front of the glass mark. */
+    var CV = [], CE = [], CG = [];
+    (function () {
+      var i, j, a, sgn, k;
+      for (i = 0; i < 8; i++) CV.push([(i & 1) ? 1 : -1, (i & 2) ? 1 : -1, (i & 4) ? 1 : -1]);
+      for (i = 0; i < 8; i++) for (j = i + 1; j < 8; j++) { var d = i ^ j; if (d === 1 || d === 2 || d === 4) CE.push([CV[i], CV[j]]); }
+      for (a = 0; a < 3; a++) for (sgn = -1; sgn <= 1; sgn += 2) for (k = -0.5; k <= 0.51; k += 0.5) {
+        var b1 = (a + 1) % 3, b2 = (a + 2) % 3, p0 = [0, 0, 0], p1 = [0, 0, 0], q0 = [0, 0, 0], q1 = [0, 0, 0];
+        p0[a] = p1[a] = q0[a] = q1[a] = sgn;
+        p0[b1] = p1[b1] = k; p0[b2] = -1; p1[b2] = 1;           // a line across the face, one way
+        q0[b2] = q1[b2] = k; q0[b1] = -1; q1[b1] = 1;           // and the other way
+        CG.push([p0, p1], [q0, q1]);
+      }
+    })();
+    var cubeRot = { cy: 1, sy: 0, cx: 1, sx: 0, hE: 1, Dc: 1 };
+    var cubeSetup = function () {
+      var ay = t * 0.1 + 0.62, ax = -0.38 + Math.sin(t * 0.06) * 0.06;
+      cubeRot.cy = Math.cos(ay); cubeRot.sy = Math.sin(ay); cubeRot.cx = Math.cos(ax); cubeRot.sx = Math.sin(ax);
+      cubeRot.hE = Math.min(W * (W < 700 ? 0.24 : 0.2), H * 0.24); cubeRot.Dc = cubeRot.hE * 4.4;   // stays well inside the section
+    };
+    var cp = function (v) {
+      var r = cubeRot, x = v[0] * r.cy + v[2] * r.sy, z = -v[0] * r.sy + v[2] * r.cy;
+      var y = v[1] * r.cx - z * r.sx; z = v[1] * r.sx + z * r.cx;
+      var s0 = r.Dc / (r.Dc + z * r.hE);
+      return [CX + x * r.hE * s0, CY - y * r.hE * s0, z];
+    };
+    var cube = function (front) {
+      var lines = function (list, aNear, aFar) {
+        for (var i = 0; i < list.length; i++) {
+          var A = cp(list[i][0]), B = cp(list[i][1]), zm = (A[2] + B[2]) / 2;
+          if ((zm < 0) !== front) continue;                      // z < 0 is the near side
+          var al = front ? aNear : aFar * (0.6 + 0.4 * (1 - Math.min(1, zm)));
+          c.strokeStyle = 'rgba(154,168,255,' + al.toFixed(3) + ')';
+          c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.stroke();
+        }
+      };
       c.lineWidth = 1;
-      for (i = 0; i < 9; i++) {
-        z = Z0 + (i + 1 - off) * (Z1 - Z0) / 9;
-        s0 = 1 / z;
-        var al = Math.min(1, (Z1 - z) / 2) * Math.min(1, z - Z0 + 0.2) * 0.32;
-        if (al <= 0) continue;
-        c.strokeStyle = 'rgba(123,147,255,' + al.toFixed(3) + ')';
-        c.strokeRect(vx - hw * s0 * 1.6, vy - hh * s0 * 1.6, hw * s0 * 3.2, hh * s0 * 3.2);
+      lines(CG, 0.07, 0.04);
+      lines(CE, 0.26, 0.11);
+      if (front) {                                               // small lit corners on the near side
+        for (var i = 0; i < CV.length; i++) {
+          var q = cp(CV[i]); if (q[2] > 0.2) continue;
+          c.fillStyle = 'rgba(200,210,255,.55)';
+          c.beginPath(); c.arc(q[0], q[1], 1.8, 0, Math.PI * 2); c.fill();
+        }
       }
-      c.strokeStyle = 'rgba(123,147,255,.14)';
-      c.beginPath();
-      for (i = -6; i <= 6; i++) {
-        var f = i / 6;
-        x0 = vx + f * hw * 1.6; x1 = vx + f * hw * 1.6 / Z1;
-        c.moveTo(x0, vy + hh * 1.6); c.lineTo(x1, vy + hh * 1.6 / Z1);
-        c.moveTo(x0, vy - hh * 1.6); c.lineTo(x1, vy - hh * 1.6 / Z1);
-        y0 = vy + f * hh * 1.6; y1 = vy + f * hh * 1.6 / Z1;
-        c.moveTo(vx - hw * 1.6, y0); c.lineTo(vx - hw * 1.6 / Z1, y1);
-        c.moveTo(vx + hw * 1.6, y0); c.lineTo(vx + hw * 1.6 / Z1, y1);
-      }
-      c.stroke();
     };
     var sphere = function (sp) {
       var th = t * sp.sp + sp.ph, x = Math.cos(th) * sp.R, z = Math.sin(th) * sp.R, y = sp.y + Math.sin(t * 0.9 + sp.ph) * 4;
@@ -1956,13 +2028,15 @@ img{display:block;max-width:100%}
     var draw = function () {
       c.setTransform(D, 0, 0, D, 0, 0);
       c.clearRect(0, 0, W, H);
-      tunnel();
+      cubeSetup();
       sun();
+      cube(false);
       var back = [], front = [];
       SPH.forEach(function (sp) { (Math.sin(t * sp.sp + sp.ph) > 0 ? back : front).push(sp); });
       back.forEach(sphere);
       mark();
       front.forEach(sphere);
+      cube(true);
     };
     var tick = function (now) {
       if (!running) return;
@@ -2113,9 +2187,13 @@ img{display:block;max-width:100%}
     draw();
     requestAnimationFrame(tick);
   };
-  var start = function () { if (running || reduce || !visible || document.hidden) return; running = true; last = 0; requestAnimationFrame(tick); };
+  /* phones, tablets, touch screens: one still frame, no animation loop */
+  var heroStill = window.matchMedia('(max-width: 900px), (hover: none)');
+  var start = function () { if (running || reduce || heroStill.matches || !visible || document.hidden) return; running = true; last = 0; requestAnimationFrame(tick); };
   var stop = function () { running = false; };
   var relayout = function () { layout(); draw(); };
+  var onStill = function () { heroStill.matches ? stop() : start(); };
+  if (heroStill.addEventListener) heroStill.addEventListener('change', onStill); else heroStill.addListener(onStill);
   relayout();
   requestAnimationFrame(function () { cv.classList.add('on'); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
